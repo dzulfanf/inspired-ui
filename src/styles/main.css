@@ -228,3 +228,21 @@ header { padding: 5rem 0 2.5rem; text-align: center; }
 
 .topic { padding: 3rem 0; text-align: center; }
 .topic p { max-width: 32rem; margin: 0 auto; }
+
+.motion-toggle {
+	position: fixed;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 10;
+	pointer-events: auto;
+	padding: 0.4rem 0.8rem;
+	font: inherit;
+	font-size: 12px;
+	color: var(--fg);
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	cursor: pointer;
+}
+.motion-toggle:hover { border-color: var(--green); }
+.motion-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }

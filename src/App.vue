@@ -14,9 +14,11 @@ const topics = [
 const layer = ref(null)
 const main = ref(null)
 const section = ref(null)
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+const playing = ref(!reduced)
 let stop
 
-onMounted(() => {
+function start() {
 	stop = startBubbles({
 		layer: layer.value,
 		main: main.value,
@@ -24,14 +26,26 @@ onMounted(() => {
 		goo: section.value.goo,
 		pill: section.value.pill,
 		sponsors,
-		calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
+		calm: !playing.value,
 	})
-})
+}
+
+// WCAG 2.2.2: the bubbles move for longer than five seconds, so there is a way to stop them.
+function toggle() {
+	stop?.()
+	playing.value = !playing.value
+	start()
+}
+
+onMounted(start)
 onBeforeUnmount(() => stop?.())
 </script>
 
 <template>
 	<div id="bubbles" ref="layer" aria-hidden="true"></div>
+	<button type="button" class="motion-toggle" :aria-pressed="!playing" @click="toggle">
+		{{ playing ? 'Pause bubbles' : 'Play bubbles' }}
+	</button>
 	<main ref="main">
 		<header>
 			<h1>Welcome to <span>Vue</span>.</h1>
