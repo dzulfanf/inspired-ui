@@ -43,7 +43,7 @@ onBeforeUnmount(() => stop?.())
 
 <template>
 	<div id="bubbles" ref="layer" aria-hidden="true"></div>
-	<button type="button" class="motion-toggle" :aria-pressed="!playing" @click="toggle">
+	<button type="button" class="motion-toggle" @click="toggle">
 		{{ playing ? 'Pause bubbles' : 'Play bubbles' }}
 	</button>
 	<main ref="main">
