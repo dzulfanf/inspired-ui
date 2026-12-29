@@ -1,0 +1,22 @@
+{
+  "name": "order-tracking-tokopedia-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "route": "node scripts/fetch-route.mjs"
+  },
+  "dependencies": {
+    "basecoat-css": "^1.5.2",
+    "maplibre-gl": "^6.23.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}
