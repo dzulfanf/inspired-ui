@@ -21,7 +21,7 @@ export function createMap(container) {
   const map = new Map({
     container,
     style: 'https://tiles.openfreemap.org/styles/positron',
-    center: [108.955, -6.83],
+    center: [108.5, -6.6],
     zoom: 7,
     minZoom: 5,
     dragRotate: false,
