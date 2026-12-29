@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>Lacak pesanan (demo)</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div class="relative mx-auto min-h-svh max-w-[430px]">
+      <!-- Stays put; the sheet below scrolls over it. -->
+      <div class="fixed top-0 left-1/2 z-0 h-[390px] w-full max-w-[430px] -translate-x-1/2">
+        <button id="back" type="button" class="btn map-button absolute top-4 left-4 z-10" data-variant="outline" data-size="icon-lg" aria-label="Kembali"></button>
+        <div id="map" class="size-full" role="region" aria-label="Peta posisi paket"></div>
+        <button id="toggle" type="button" class="btn map-button absolute top-4 right-4" data-variant="outline" data-size="icon-lg"></button>
+        <button id="recenter" type="button" class="btn map-button absolute right-4 bottom-12" data-variant="outline" data-size="icon-lg" aria-label="Ikuti posisi truk"></button>
+      </div>
+
+      <main class="order-panel relative z-10 mt-[374px] space-y-2.5 px-2.5 pt-2.5 pb-8">
+        <section id="status-card" class="card flex-row items-center justify-between gap-3 px-4 py-5 [&>div]:px-0"></section>
+        <section id="courier-card" class="card gap-4 px-4 py-4 [&>div]:px-0"></section>
+        <section id="timeline" class="card px-4 py-5" aria-label="Riwayat pengiriman"></section>
+        <p class="px-4 text-center text-xs text-muted-foreground">Demo tidak resmi, terinspirasi dari app Tokopedia. Semua data dan posisi adalah contoh.</p>
+      </main>
+
+      <p id="notice" role="status" class="notice"></p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
