@@ -10,7 +10,7 @@
   <body>
     <div class="relative mx-auto flow-root min-h-svh max-w-[430px]">
       <!-- Stays put; the sheet below scrolls over it. -->
-      <div class="fixed top-0 left-1/2 z-0 h-[390px] w-full max-w-[430px] -translate-x-1/2">
+      <div id="map-header" class="fixed top-0 left-1/2 z-0 h-[390px] w-full max-w-[430px] -translate-x-1/2">
         <button id="back" type="button" class="btn map-button absolute top-[calc(var(--safe-top)+1rem)] left-4 z-10" data-variant="outline" data-size="icon-lg" aria-label="Kembali"></button>
         <div id="map" class="size-full" role="region" aria-label="Peta posisi paket"></div>
         <button id="toggle" type="button" class="btn map-button absolute top-[calc(var(--safe-top)+1rem)] right-4" data-variant="outline" data-size="icon-lg"></button>
@@ -21,7 +21,7 @@
         <section id="status-card" class="card flex-row items-center justify-between gap-3 px-4 py-5 [&>div]:px-0"></section>
         <section id="courier-card" class="card gap-4 px-4 py-4 [&>div]:px-0"></section>
         <section id="timeline" class="card px-4 py-5" aria-label="Riwayat pengiriman"></section>
-        <p class="px-4 text-center text-xs text-muted-foreground">Demo tidak resmi, terinspirasi dari app Tokopedia. Semua data dan posisi adalah contoh.</p>
+        <p class="px-4 text-center text-xs text-[#62666d]">Demo tidak resmi, terinspirasi dari app Tokopedia. Semua data dan posisi adalah contoh.</p>
       </main>
 
       <div class="status-backdrop" aria-hidden="true"></div>

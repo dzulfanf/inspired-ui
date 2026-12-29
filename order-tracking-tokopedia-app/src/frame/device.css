@@ -193,6 +193,10 @@
   text-decoration: none;
 }
 
+.site-footer .unframed-link {
+  text-decoration: underline;
+}
+
 .site-footer a:hover {
   color: #00a85a;
 }
