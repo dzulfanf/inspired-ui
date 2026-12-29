@@ -2,7 +2,15 @@
   margin: 0;
   height: 100vh;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: radial-gradient(circle at 50% 35%, #2b3440, #0d1014 75%);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
 }
 
 /* Centred by position so that scaling it down never leaves it off centre. */
@@ -100,4 +108,56 @@
   border-radius: 9999px;
   background: #000;
   pointer-events: none;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  color: #9aa4b2;
+  font: 0.75rem system-ui, sans-serif;
+}
+
+.site-footer p {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin: 0;
+}
+
+.site-footer svg {
+  color: #00a85a;
+}
+
+.site-footer ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 10px ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-footer li + li::before {
+  content: '·';
+  padding: 0 0.5rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.site-footer p a {
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #00a85a;
 }
