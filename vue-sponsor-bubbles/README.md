@@ -21,6 +21,8 @@ npm run dev
 - `src/data/sponsors.js` generates **placeholder sponsors** (letter avatars). Replace it with your own list of
   `{ name, url, src, size }` objects.
 - Honors `prefers-reduced-motion` (the engine does not start).
+- On a wide screen the demo is shown inside a drawn iPad frame (1210 x 834) with its documentation beside it; add
+  `?frame=0` to turn the frame off. On a phone, or embedded in another site, it runs directly.
 
 ## Credits
 The engine (`src/lib/bubbles.js`) and the styles are ported from
