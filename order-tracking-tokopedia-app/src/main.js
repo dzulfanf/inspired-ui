@@ -89,3 +89,7 @@ ready.then(() => {
   routeReady = true
   drawRoute(splitAt(measured, lastProgress))
 })
+
+// The sheet reaches the status bar after scrolling about the height of the map.
+const backdrop = $('.status-backdrop')
+addEventListener('scroll', () => backdrop.toggleAttribute('data-visible', scrollY > 320), { passive: true })
