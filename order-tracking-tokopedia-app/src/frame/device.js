@@ -1,4 +1,5 @@
 import './device.css'
+import { footer } from './footer.js'
 
 // iPhone 18 Pro viewport: 2622 x 1206 pixels at 3x.
 const WIDTH = 402
@@ -12,6 +13,7 @@ const battery = `<svg viewBox="0 0 27 13" width="27" height="13" fill="currentCo
 export function showDevice() {
   document.documentElement.classList.add('device-page')
   document.body.innerHTML = `
+    <main class="stage">
     <div class="device">
       <span class="side-button action"></span><span class="side-button volume-up"></span>
       <span class="side-button volume-down"></span><span class="side-button power"></span>
@@ -21,13 +23,15 @@ export function showDevice() {
         <div class="island" aria-hidden="true"></div>
         <div class="home-indicator" aria-hidden="true"></div>
       </div>
-    </div>`
+    </div>
+    </main>${footer}`
 
   document.querySelector('iframe').src = location.href
 
   const device = document.querySelector('.device')
+  const stage = document.querySelector('.stage')
   const fit = () => {
-    const scale = Math.min(1, (innerHeight - 32) / (HEIGHT + 2 * BEZEL), (innerWidth - 32) / (WIDTH + 2 * BEZEL))
+    const scale = Math.min(1, (stage.clientHeight - 32) / (HEIGHT + 2 * BEZEL), (stage.clientWidth - 32) / (WIDTH + 2 * BEZEL))
     device.style.scale = scale
   }
   addEventListener('resize', fit)
