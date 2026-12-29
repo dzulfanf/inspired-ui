@@ -17,6 +17,8 @@ const battery = `<svg viewBox="0 0 27 13" width="27" height="13" fill="currentCo
 
 export function showDevice(screenName) {
   document.documentElement.classList.add('device-page')
+  // The documentation and footer are English; the app inside keeps its own lang="id".
+  document.documentElement.lang = 'en'
   document.body.innerHTML = `
     <main class="stage">
     <div class="phone-column">
@@ -24,7 +26,7 @@ export function showDevice(screenName) {
       <span class="side-button action"></span><span class="side-button volume-up"></span>
       <span class="side-button volume-down"></span><span class="side-button power"></span>
       <div class="screen">
-        <iframe name="${screenName}" title="Lacak pesanan (demo)" allow="clipboard-write"></iframe>
+        <iframe name="${screenName}" title="Lacak pesanan (demo)" lang="id" allow="clipboard-write"></iframe>
         <div class="status-bar" aria-hidden="true"><span data-clock></span><span class="status-icons">${signal}${wifi}${battery}</span></div>
         <div class="island" aria-hidden="true"></div>
         <div class="home-indicator" aria-hidden="true"></div>

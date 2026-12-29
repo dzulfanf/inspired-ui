@@ -47,6 +47,14 @@ function follow() {
   if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) map.panBy([dx, dy], { duration: 0 })
 }
 for (const type of ['mousedown', 'touchstart', 'wheel']) map.on(type, () => (following = false))
+// Arrow keys pan a focused map; stop following, or the camera snaps straight back.
+map.getCanvas().addEventListener('keydown', (event) => {
+  if (event.key.startsWith('Arrow')) following = false
+})
+// The sheet scrolls over the fixed map header, so bring a keyboard-focused control there into view.
+$('#map-header').addEventListener('focusin', (event) => {
+  if (event.target.matches(':focus-visible')) scrollTo({ top: 0, behavior: 'instant' })
+})
 $('#recenter').addEventListener('click', () => {
   following = true
   follow()
