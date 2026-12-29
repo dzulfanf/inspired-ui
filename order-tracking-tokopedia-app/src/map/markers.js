@@ -33,7 +33,7 @@ export function createMarkers(map, { destination, nextStop }, end) {
   new Marker({ element: home }).setLngLat(end).addTo(map)
 
   const vehicle = element(
-    `<div class="map-bubble"><span data-lead></span><br><span class="text-[#0b8a45]" data-next></span></div><div data-truck>${truck}</div>`,
+    `<div class="map-bubble"><span data-lead></span><br><span class="text-[#066e34]" data-next></span></div><div data-truck>${truck}</div>`,
   )
   vehicle.style.zIndex = '2'
   const label = vehicle.querySelector('[data-next]')

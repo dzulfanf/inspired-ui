@@ -4,6 +4,8 @@ A recreation of the sponsor section on the **Welcome to Vue** page of the
 [Vue (Official) VS Code extension](https://github.com/vuejs/language-tools): sponsors rise through the
 page as bubbles that pinch off a liquid "Become a sponsor" button.
 
+**Preview:** [dzulfan.dev/research-demos/vue-sponsor-bubbles/index.html](https://www.dzulfan.dev/research-demos/vue-sponsor-bubbles/index.html)
+
 ## Run
 ```bash
 npm install
@@ -22,7 +24,8 @@ npm run dev
   `{ name, url, src, size }` objects.
 - Honors `prefers-reduced-motion` (the engine does not start).
 - On a wide screen the demo is shown inside a drawn iPad frame (1210 x 834) with its documentation beside it; add
-  `?frame=0` to turn the frame off. On a phone, or embedded in another site, it runs directly.
+  `?frame=0` to turn the frame off (also linked in the footer, for browser zoom). On a phone, or embedded in another site, it runs directly; add `?frame=1` to keep
+  the frame when embedded.
 
 ## Credits
 The engine (`src/lib/bubbles.js`) and the styles are ported from

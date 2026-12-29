@@ -31,7 +31,10 @@ export function showDevice(screenName) {
       </div>${docs}
     </main>${footer}`
 
-  document.querySelector('iframe').src = location.href
+  // The page inside must not draw a frame of its own, also when this one was asked for with ?frame=1.
+  const screen = new URL(location.href)
+  screen.searchParams.set('frame', '0')
+  document.querySelector('iframe').src = screen.href
 
   const device = document.querySelector('.device')
   const column = document.querySelector('.device-column')
