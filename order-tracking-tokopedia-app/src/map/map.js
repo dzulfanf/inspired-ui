@@ -31,7 +31,8 @@ export function createMap(container) {
   map.touchZoomRotate.disableRotation()
 
   const ready = new Promise((resolve) => {
-    map.once('load', () => {
+    // Not 'load': that waits for every tile, which a camera that keeps following the truck can postpone.
+    map.once('style.load', () => {
       paint(map)
       const layout = { 'line-cap': 'round', 'line-join': 'round' }
       for (const [id, color] of [['travelled', '#86dfae'], ['remaining', '#00a85a']]) {

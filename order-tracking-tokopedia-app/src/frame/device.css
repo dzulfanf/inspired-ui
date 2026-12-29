@@ -8,9 +8,40 @@
 }
 
 .stage {
-  position: relative;
   flex: 1;
   min-height: 0;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.phone-column {
+  position: relative;
+  flex: 1;
+}
+
+/* The documentation needs room beside the phone; narrower windows show the phone alone. */
+.docs {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .phone-column {
+    flex: 0 0 470px;
+  }
+
+  .docs {
+    display: block;
+    flex: 0 1 600px;
+    overflow-y: auto;
+    /* A margin, not padding: text scrolls out below the top edge of the window instead of running into it. */
+    margin: 40px 0;
+    padding: 0 1.5rem 0 0;
+    /* Soft edges where the text is cut off. */
+    mask-image: linear-gradient(transparent, #000 1.25rem, #000 calc(100% - 2rem), transparent);
+    scrollbar-width: thin;
+    scrollbar-color: #333b46 transparent;
+  }
 }
 
 /* Centred by position so that scaling it down never leaves it off centre. */
@@ -116,7 +147,6 @@
   align-items: center;
   gap: 1rem;
   padding: 0.75rem 1.5rem;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
   color: #9aa4b2;
   font: 0.8125rem 'Geist Variable', system-ui, sans-serif;
 }
@@ -165,4 +195,92 @@
 
 .site-footer a:hover {
   color: #00a85a;
+}
+
+.docs {
+  box-sizing: border-box;
+  color: #b4bdca;
+  font: 0.9375rem/1.65 'Geist Variable', system-ui, sans-serif;
+}
+
+.docs h1 {
+  margin: 0.25rem 0 0.75rem;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.docs h2 {
+  margin: 2rem 0 0.5rem;
+  color: #fff;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.docs p {
+  margin: 0 0 0.75rem;
+}
+
+.docs ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.docs a {
+  color: #3ddc91;
+  text-underline-offset: 3px;
+}
+
+.docs .eyebrow {
+  margin: 0;
+  padding-top: 0.75rem;
+  color: #3ddc91;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.docs .lead {
+  font-size: 1.0625rem;
+}
+
+.docs .stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0;
+  list-style: none;
+}
+
+.docs .stack li {
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.docs code {
+  font: 0.8125rem ui-monospace, Consolas, monospace;
+  color: #e6ebf2;
+}
+
+.docs pre {
+  margin: 0 0 0.75rem;
+  overflow-x: auto;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0.625rem;
+  background: rgb(0 0 0 / 0.3);
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+
+.docs .fine-print {
+  margin: 2rem 0 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  padding-top: 1rem;
+  color: #7f8998;
+  font-size: 0.8125rem;
 }

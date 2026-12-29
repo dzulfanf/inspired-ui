@@ -1,11 +1,15 @@
 import '@fontsource-variable/geist'
 import './device.css'
+import { docs } from './docs.js'
 import { footer } from './footer.js'
 
 // iPhone 18 Pro viewport: 2622 x 1206 pixels at 3x.
 const WIDTH = 402
 const HEIGHT = 874
 const BEZEL = 14
+// Space kept above and below the phone; the documentation uses the same margin, so their tops line up.
+const GAP = 40
+const MAX_SCALE = 0.92
 
 const signal = `<svg viewBox="0 0 18 12" width="18" height="12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>`
 const wifi = `<svg viewBox="0 0 16 12" width="16" height="12" fill="currentColor"><path d="M8 12 5.6 9.1a3.7 3.7 0 0 1 4.8 0zM3.6 6.7 2 4.8a9.4 9.4 0 0 1 12 0l-1.6 1.9a6.9 6.9 0 0 0-8.8 0z"/></svg>`
@@ -15,6 +19,7 @@ export function showDevice() {
   document.documentElement.classList.add('device-page')
   document.body.innerHTML = `
     <main class="stage">
+    <div class="phone-column">
     <div class="device">
       <span class="side-button action"></span><span class="side-button volume-up"></span>
       <span class="side-button volume-down"></span><span class="side-button power"></span>
@@ -25,14 +30,15 @@ export function showDevice() {
         <div class="home-indicator" aria-hidden="true"></div>
       </div>
     </div>
+    </div>${docs}
     </main>${footer}`
 
   document.querySelector('iframe').src = location.href
 
   const device = document.querySelector('.device')
-  const stage = document.querySelector('.stage')
+  const column = document.querySelector('.phone-column')
   const fit = () => {
-    const scale = Math.min(1, (stage.clientHeight - 32) / (HEIGHT + 2 * BEZEL), (stage.clientWidth - 32) / (WIDTH + 2 * BEZEL))
+    const scale = Math.min(MAX_SCALE, (column.clientHeight - 2 * GAP) / (HEIGHT + 2 * BEZEL), (column.clientWidth - 32) / (WIDTH + 2 * BEZEL))
     device.style.scale = scale
   }
   addEventListener('resize', fit)
