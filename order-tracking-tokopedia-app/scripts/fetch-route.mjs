@@ -3,12 +3,12 @@
 import { writeFile } from 'node:fs/promises'
 
 const stops = [
-  [111.5239, -7.6298], // Madiun
-  [110.4203, -6.9932], // Semarang
-  [109.6753, -6.8886], // Pekalongan
+  [106.6319, -6.1783], // Tangerang
+  [106.9896, -6.2383], // Bekasi
+  [108.5523, -6.732], // Cirebon
   [109.1402, -6.8694], // Tegal
-  [108.5705, -6.7222], // Lemahwungkuk, Cirebon
-  [108.4835, -6.9759], // Kuningan
+  [109.6753, -6.8886], // Pekalongan
+  [110.4203, -6.9932], // Semarang
 ]
 
 const url = `https://router.project-osrm.org/route/v1/driving/${stops.join(';')}?overview=simplified&geometries=geojson`

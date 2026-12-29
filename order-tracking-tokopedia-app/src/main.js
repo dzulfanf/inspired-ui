@@ -32,6 +32,8 @@ const { map, ready, drawRoute } = createMap($('#map'))
 map.addControl(new AttributionControl({ compact: false }), 'bottom-left')
 const markers = createMarkers(map, order, route.at(-1))
 const measured = measure(route)
+// Leave room on the side the truck is heading to.
+const truckX = route.at(-1)[0] > route[0][0] ? 0.28 : 0.72
 
 // Camera: keep the truck at the same spot of the map until the visitor moves the map.
 let following = true
@@ -40,7 +42,7 @@ function follow() {
   if (!following || !truckAt) return
   const { clientWidth, clientHeight } = map.getContainer()
   const { x, y } = map.project(truckAt)
-  const dx = x - clientWidth * 0.72
+  const dx = x - clientWidth * truckX
   const dy = y - clientHeight * 0.56
   if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) map.panBy([dx, dy], { duration: 0 })
 }
