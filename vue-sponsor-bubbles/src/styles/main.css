@@ -246,3 +246,14 @@ header { padding: 5rem 0 2.5rem; text-align: center; }
 }
 .motion-toggle:hover { border-color: var(--green); }
 .motion-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Inside the drawn iPad: keep scrolled content from running under its status bar. */
+.in-frame { scrollbar-width: none; }
+.in-frame body::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 9;
+	height: 28px;
+	background: linear-gradient(var(--bg) 60%, transparent);
+}
