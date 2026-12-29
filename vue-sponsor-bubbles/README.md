@@ -4,6 +4,8 @@ A recreation of the sponsor section on the **Welcome to Vue** page of the
 [Vue (Official) VS Code extension](https://github.com/vuejs/language-tools): sponsors rise through the
 page as bubbles that pinch off a liquid "Become a sponsor" button.
 
+**Preview:** [dzulfan.dev/research-demos/vue-sponsor-bubbles/index.html](https://www.dzulfan.dev/research-demos/vue-sponsor-bubbles/index.html)
+
 ## Run
 ```bash
 npm install

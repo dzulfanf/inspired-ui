@@ -4,6 +4,8 @@ A recreation of the order tracking screen: a map with a moving truck, a delivery
 timeline. Built with vanilla JavaScript, Vite, Tailwind CSS 4, [Basecoat UI](https://basecoatui.com/) (shadcn/ui
 style for plain HTML, an independent project) and [MapLibre GL JS](https://maplibre.org/).
 
+**Preview:** [dzulfan.dev/research-demos/order-tracking/index.html](https://www.dzulfan.dev/research-demos/order-tracking/index.html)
+
 <img src="./screenshot.png" alt="Map with a truck on the way to Cirebon, above the delivery status, courier and timeline cards" width="320" />
 
 ## Run
