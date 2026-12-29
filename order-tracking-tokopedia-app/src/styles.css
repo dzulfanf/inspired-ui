@@ -101,3 +101,30 @@ body {
     font-size: 0.82rem;
   }
 }
+
+/* Room for the status bar: the drawn one inside the frame, or the real one on a notched phone. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+.in-frame {
+  --safe-top: 54px;
+  scrollbar-width: none;
+}
+
+/* Keeps scrolled cards from running under the status bar. */
+.status-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-top);
+  z-index: 20;
+  background: #9fe0ec;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.status-backdrop[data-visible] {
+  opacity: 1;
+}

@@ -5,10 +5,9 @@ import { writeFile } from 'node:fs/promises'
 const stops = [
   [106.6319, -6.1783], // Tangerang
   [106.9896, -6.2383], // Bekasi
+  [107.3076, -6.3015], // Karawang
+  [108.3153, -6.4745], // Jatibarang
   [108.5523, -6.732], // Cirebon
-  [109.1402, -6.8694], // Tegal
-  [109.6753, -6.8886], // Pekalongan
-  [110.4203, -6.9932], // Semarang
 ]
 
 const url = `https://router.project-osrm.org/route/v1/driving/${stops.join(';')}?overview=simplified&geometries=geojson`
