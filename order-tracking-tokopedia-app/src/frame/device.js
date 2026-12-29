@@ -15,7 +15,7 @@ const signal = `<svg viewBox="0 0 18 12" width="18" height="12" fill="currentCol
 const wifi = `<svg viewBox="0 0 16 12" width="16" height="12" fill="currentColor"><path d="M8 12 5.6 9.1a3.7 3.7 0 0 1 4.8 0zM3.6 6.7 2 4.8a9.4 9.4 0 0 1 12 0l-1.6 1.9a6.9 6.9 0 0 0-8.8 0z"/></svg>`
 const battery = `<svg viewBox="0 0 27 13" width="27" height="13" fill="currentColor"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="9" rx="2"/><path d="M25 4.5c1 .3 1.6 1 1.6 2s-.6 1.7-1.6 2z" opacity=".4"/></svg>`
 
-export function showDevice() {
+export function showDevice(screenName) {
   document.documentElement.classList.add('device-page')
   document.body.innerHTML = `
     <main class="stage">
@@ -24,7 +24,7 @@ export function showDevice() {
       <span class="side-button action"></span><span class="side-button volume-up"></span>
       <span class="side-button volume-down"></span><span class="side-button power"></span>
       <div class="screen">
-        <iframe title="Lacak pesanan (demo)" allow="clipboard-write"></iframe>
+        <iframe name="${screenName}" title="Lacak pesanan (demo)" allow="clipboard-write"></iframe>
         <div class="status-bar" aria-hidden="true"><span data-clock></span><span class="status-icons">${signal}${wifi}${battery}</span></div>
         <div class="island" aria-hidden="true"></div>
         <div class="home-indicator" aria-hidden="true"></div>
@@ -33,7 +33,10 @@ export function showDevice() {
     </div>${docs}
     </main>${footer}`
 
-  document.querySelector('iframe').src = location.href
+  // The page inside must not draw a frame of its own, also when this one was asked for with ?frame=1.
+  const screen = new URL(location.href)
+  screen.searchParams.set('frame', '0')
+  document.querySelector('iframe').src = screen.href
 
   const device = document.querySelector('.device')
   const column = document.querySelector('.phone-column')

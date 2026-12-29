@@ -1,14 +1,19 @@
 // On a wide screen, show the app inside a phone frame. The app runs in an iframe of this same page, so it gets a real
-// 402 px viewport. On a phone (or inside that iframe) it runs directly. Add ?frame=0 to turn the frame off.
+// 402 px viewport. On a phone, or embedded in another site, it runs directly.
+// Add ?frame=1 to keep the frame when embedded (given enough room), or ?frame=0 to turn it off.
+const SCREEN = 'device-screen'
+
+const frame = new URLSearchParams(location.search).get('frame')
 const framed =
-  window === window.top &&
-  matchMedia('(min-width: 600px) and (min-height: 500px)').matches &&
-  new URLSearchParams(location.search).get('frame') !== '0'
+  frame !== '0' &&
+  (window === window.top || frame === '1') &&
+  matchMedia('(min-width: 600px) and (min-height: 500px)').matches
 
 if (framed) {
   const { showDevice } = await import('./frame/device.js')
-  showDevice()
+  showDevice(SCREEN)
 } else {
-  if (window !== window.top) document.documentElement.classList.add('in-frame')
+  // Only our own frame draws a status bar over the page; other embeds need no room for one.
+  if (window.name === SCREEN) document.documentElement.classList.add('in-frame')
   await import('./main.js')
 }
