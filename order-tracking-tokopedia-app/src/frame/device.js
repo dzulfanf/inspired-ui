@@ -1,3 +1,4 @@
+import '@fontsource-variable/geist'
 import './device.css'
 import { footer } from './footer.js'
 

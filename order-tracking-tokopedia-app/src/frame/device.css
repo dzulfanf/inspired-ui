@@ -118,7 +118,7 @@
   padding: 0.75rem 1.5rem;
   border-top: 1px solid rgb(255 255 255 / 0.1);
   color: #9aa4b2;
-  font: 0.75rem system-ui, sans-serif;
+  font: 0.8125rem 'Geist Variable', system-ui, sans-serif;
 }
 
 .site-footer p {
@@ -128,7 +128,7 @@
   margin: 0;
 }
 
-.site-footer svg {
+.site-footer p svg {
   color: #00a85a;
 }
 
@@ -137,14 +137,19 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font: 10px ui-monospace, monospace;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 0.25rem;
 }
 
-.site-footer li + li::before {
-  content: '·';
-  padding: 0 0.5rem;
+.site-footer li a {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+
+.site-footer li a:hover {
+  background: rgb(255 255 255 / 0.08);
 }
 
 .site-footer a {

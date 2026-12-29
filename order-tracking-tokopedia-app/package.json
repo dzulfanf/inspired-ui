@@ -11,6 +11,7 @@
     "route": "node scripts/fetch-route.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^6.0.1",
     "basecoat-css": "^1.5.2",
     "maplibre-gl": "^6.23.1"
   },
